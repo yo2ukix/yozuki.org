@@ -1,3 +1,4 @@
+import {postDate} from "./post-date";
 import type { MarkdownInstance } from "astro";
 import { statSync } from "node:fs";
 import { z } from "astro/zod";
@@ -44,7 +45,7 @@ export const posts = Object.entries(files)
     const slug = path.split("/").pop()!.slice(0, -3);
     const heading = page.getHeadings().find(h => h.depth === 1)?.text;
     const title = meta.title ?? (heading || slug);
-    const date = meta.date ?? statSync(page.file).mtime.toLocaleDateString("sv-SE", {timeZone:"Asia/Shanghai"});
+    const date = meta.date ?? postDate(page.file);
     const names = new Set(meta.file ? [meta.file, ...meta.files] : meta.files);
     const tags = new Set(meta.tags);
     if (names.size) tags.add("资源");
