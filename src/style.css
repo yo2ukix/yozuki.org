@@ -210,3 +210,4 @@ dialog::backdrop {
     gap: 5px;
   }
 }
+.post-body[data-repeat] > h1:first-child { display: none; }

@@ -32,7 +32,6 @@ const tags = [...new Set(posts.flatMap((p) => p.tags))];
           <time class="font-mono text-sm">{p.date}</time>
           <div>
             <a class="font-bold text-lg" href={"/blog/" + p.slug + "/"}>
-              {p.draft && "草稿 · "}
               {p.title}
             </a>
             <div class="flex gap-2 mt-2">
