@@ -30,6 +30,11 @@ const stars = Array.from({ length: 180 }, () => ({
         </g>
       ))}
     </svg>
+    {Astro.url.pathname.startsWith("/me") && (
+      <svg class="moon" viewBox="-50 -50 100 100" fill="#dceaff">
+        <path id="moon-face" />
+      </svg>
+    )}
   </div>
   <div class="day">
     <div class="flock">
@@ -57,6 +62,15 @@ const stars = Array.from({ length: 180 }, () => ({
   }
   #sky.reading {
     opacity: 0.28;
+  }
+  .moon {
+    position: absolute;
+    left: 76%;
+    top: max(116px, 23%);
+    width: clamp(32px, 4vw, 58px);
+    transform: translate(-50%, -50%) rotate(-12deg);
+    opacity: var(--moon-opacity, 0);
+    filter: drop-shadow(0 0 12px #a8ceff77);
   }
   .night,
   .day {
@@ -187,10 +201,34 @@ const stars = Array.from({ length: 180 }, () => ({
   }
 </style>
 <script>
+  import { getMoonIllumination } from "suncalc";
+  const face = document.querySelector<SVGPathElement>("#moon-face");
+  if (face) {
+    const updateMoon = () => {
+      const { fraction, phase } = getMoonIllumination(new Date());
+      // The projected day/night boundary is a half ellipse.
+      const radius = Math.abs(1 - 2 * fraction) * 50;
+      const sweep = fraction > 0.5 ? 1 : 0;
+      face.setAttribute(
+        "d",
+        `M0 -50 A50 50 0 0 1 0 50 A${radius} 50 0 0 ${sweep} 0 -50 Z`,
+      );
+      face.setAttribute(
+        "transform",
+        phase < 0.5 ? "scale(1 1)" : "scale(-1 1)",
+      );
+    };
+    updateMoon();
+    setInterval(updateMoon, 3600000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateMoon();
+    });
+  }
   const sky = document.getElementById("sky")!;
   if (!sky.classList.contains("reading")) {
     function fadeSky() {
       const progress = Math.min(1, Math.max(0, scrollY / innerHeight));
+      sky.style.setProperty("--moon-opacity", String(0.32 * (1 - progress)));
       sky.style.setProperty("--strength", String(1 - 0.72 * progress));
     }
     fadeSky();
