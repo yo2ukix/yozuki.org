@@ -33,3 +33,17 @@ files: ["清单.md"]
 
 assets/ 和 public/files/ 中的文件都会公开，包括未引用的文件。只放公开内容。
 新资源默认不进 Git。请单独备份，换机器时构建前同步回原路径，或直接部署本地生成的 dist/。
+
+## 更新首屏字体
+
+修改 src/profile.ts 中的 displayName 或 quote 后，在装有霞鹜致宋 CL 的机器上运行以下命令。普通博客更新不需要这一步。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install fonttools brotli
+.venv/bin/python scripts/subset.py
+```
+
+脚本使用 Node.js 22.6+ 读取个人资料。默认读取 ~/.local/share/fonts/LXGWZhiSongCL.ttf，也可将字体文件路径作为脚本参数。提交更新后的 public/fonts/yozuki-display.woff2 即可，部署机器不需要安装字体或 Python。
+
+Yozuki Display 由 LXGW ZhiSong CL 1.003 删减字符、移除 hinting、重命名并转为 WOFF2，按 public/fonts/LICENSE.md 中的 IPA Font License 1.0 分发。页脚「字体」中提供原字体恢复说明与切换开关。中文正文仅使用本地字体。

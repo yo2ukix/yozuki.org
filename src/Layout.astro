@@ -17,6 +17,7 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
     <title>{title} · {profile.name}</title>
     <script is:inline>
       try {
+        document.documentElement.toggleAttribute("data-original-font", localStorage.originalFont === "true");
         document.documentElement.classList.toggle(
           "light",
           localStorage.theme === "light",
@@ -68,6 +69,16 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
       <span>
         © {new Date().getFullYear()} {profile.name}
       </span>
+      <button id="fonts" aria-haspopup="dialog">字体</button>
+      <dialog id="font-info" aria-labelledby="font-heading">
+        <form method="dialog" class="flex justify-between">
+          <strong id="font-heading">首屏字体</strong>
+          <button>关闭</button>
+        </form>
+        <p>昵称与签名使用 <a href="/fonts/yozuki-display.woff2" download>Yozuki Display</a>，由<a href="https://github.com/lxgw/LxgwZhiSong">霞鹜致宋 CL</a> 1.003 精简而来，沿用 <a href="/fonts/LICENSE.md">IPA Font License 1.0</a>。</p>
+        <p>如需恢复原字体，请先安装 <a href="https://moji.or.jp/ipafont/ipafontdownload/">IPAex 明朝</a> 或 <a href="https://moji.or.jp/mojikiban/font/">IPAmj 明朝</a>，重启浏览器后勾选下方选项。未安装时使用系统衬线字体。</p>
+        <label><input type="checkbox" id="original-font" /> 使用本机 IPA 原始字体</label>
+      </dialog>
       <div class="flex items-center gap-5 ml-auto">
         <a class="flex gap-2 items-center" href={profile.github}>
           <Github size={16} /> GitHub
@@ -81,6 +92,16 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
       </div>
     </footer>
     <script>
+      const fontChoice = document.querySelector<HTMLInputElement>("#original-font")!;
+      const root = document.documentElement;
+      fontChoice.checked = root.hasAttribute("data-original-font");
+      fontChoice.onchange = () => {
+        root.toggleAttribute("data-original-font", fontChoice.checked);
+        localStorage.originalFont = String(fontChoice.checked);
+      };
+      document.querySelector("#fonts")!.addEventListener("click", () => {
+        document.querySelector<HTMLDialogElement>("#font-info")!.showModal();
+      });
       document.querySelector("#theme")!.addEventListener("click", () => {
         const light = document.documentElement.classList.toggle("light");
         localStorage.theme = light ? "light" : "dark";

@@ -107,7 +107,7 @@ const headings = page.getHeadings().filter((h) => h.depth === 2);
           setTimeout(() => (btn.textContent = "复制链接"), 1500);
         };
       });
-    const dialog = document.querySelector("dialog")!;
+    const dialog = document.querySelector<HTMLDialogElement>("article + dialog")!;
     document.querySelectorAll("article img").forEach((img) =>
       img.addEventListener("click", () => {
         dialog.querySelector("img")!.src = (img as HTMLImageElement).src;

@@ -1,9 +1,15 @@
 @import "tailwindcss";
 @import "@fontsource/maple-mono/latin-400.css";
 
+@font-face {
+  font-family: "Yozuki Display";
+  src: url("/fonts/yozuki-display.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
 @theme {
-  --font-mono: "Maple Mono", "LXGW Neo XiHei", "霞鹜新晰黑", "DengXian", "等线", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --font-display: "Maple Mono", "LXGW ZhiSong CL", "霞鹜致宋 CL", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --font-mono: "Maple Mono", "LXGW Neo XiHei", "霞鹜新晰黑", "DengXian", "等线", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "SimHei", "黑体", system-ui, sans-serif;
+  --font-display: "Yozuki Display", "Maple Mono", "LXGW ZhiSong CL", "霞鹜致宋 CL", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   --font-sans: var(--font-mono);
 }
 
@@ -222,3 +228,16 @@ header nav { flex-shrink: 0; }
     zoom: 0.8;
   }
 }
+
+:root[data-original-font] {
+  --font-display: "IPAexMincho", "IPAex明朝", "IPAmjMincho", "IPAmj明朝", "Maple Mono", serif;
+}
+#font-info {
+  width: min(90vw, 480px);
+  padding: 24px;
+  color: var(--txt);
+  background: var(--card);
+  border-radius: 12px;
+}
+#font-info p { margin: 16px 0; }
+#font-info a { color: var(--blue); text-decoration: underline; }
