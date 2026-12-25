@@ -16,7 +16,7 @@ const sections = [
     <div class="hero" id="top">
       <div class="font-mono accent">&gt; whoami</div>
       <h1>
-        <span>{p.displayName}</span>
+        <span class="chinese-name">{p.displayName}</span>
         <span class="english-name"><span class="accent">/</span> {p.name}</span>
       </h1>
       <blockquote class="mt-5">“{p.quote}”</blockquote>
@@ -122,9 +122,9 @@ const sections = [
     padding: 16px 0 min(16vh, var(--header-height));
     border-bottom: 1px solid var(--line);
   }
-  .hero h1,
-  .hero blockquote {
-    font-family: var(--font-display);
+  .chinese-name {
+    font-family: "Yozuki Name", "Songti SC", SimSun, serif;
+    font-weight: 500;
   }
   .hero h1 {
     display: flex;
@@ -140,6 +140,7 @@ const sections = [
     letter-spacing: normal;
   }
   .hero blockquote {
+    font-family: "Yozuki Quote", "Maple Mono", "Songti SC", SimSun, serif;
     font-size: clamp(18px, 1.5vw, 20px);
     text-wrap: balance;
   }

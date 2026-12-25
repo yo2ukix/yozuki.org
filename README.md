@@ -36,14 +36,12 @@ assets/ 和 public/files/ 中的文件都会公开，包括未引用的文件。
 
 ## 更新首屏字体
 
-修改 src/profile.ts 中的 displayName 或 quote 后，在装有霞鹜致宋 CL 的机器上运行以下命令。普通博客更新不需要这一步。
+修改 src/profile.ts 中的 displayName 或 quote 后，下载 [Shippori Mincho Medium](https://raw.githubusercontent.com/google/fonts/main/ofl/shipporimincho/ShipporiMincho-Medium.ttf) 和 [思源宋体 CN Regular](https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/SubsetOTF/CN/SourceHanSerifCN-Regular.otf)，在项目根目录运行以下命令（假设字体在 Downloads 目录）。普通博客更新不需要这一步。
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install fonttools brotli
-.venv/bin/python scripts/subset.py
+.venv/bin/python scripts/subset.py ~/Downloads/ShipporiMincho-Medium.ttf ~/Downloads/SourceHanSerifCN-Regular.otf
 ```
 
-脚本使用 Node.js 22.6+ 读取个人资料。默认读取 ~/.local/share/fonts/LXGWZhiSongCL.ttf，也可将字体文件路径作为脚本参数。提交更新后的 public/fonts/yozuki-display.woff2 即可，部署机器不需要安装字体或 Python。
-
-Yozuki Display 由 LXGW ZhiSong CL 1.003 删减字符、移除 hinting、重命名并转为 WOFF2，按 public/fonts/LICENSE.md 中的 IPA Font License 1.0 分发。页脚「字体」中提供原字体恢复说明与切换开关。中文正文仅使用本地字体。
+脚本以 Node.js 22.6+ 读取个人资料。将生成的 public/fonts/yozuki-name.woff2 和 yozuki-quote.woff2 提交即可，部署环境无需 Python 或完整字体。两个子集分别重命名为 Yozuki Name、Yozuki Quote，按 SIL OFL 1.1 分发。字体许可随站点保存在 public/fonts/。中文正文只调用本地字体。
