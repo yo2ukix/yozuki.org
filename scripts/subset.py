@@ -47,3 +47,7 @@ def build(source, text, family, style):
 
 build(sys.argv[1], profile["displayName"], "Yozuki Name", "Medium")
 build(sys.argv[2], '“' + profile["quote"] + '”', "Yozuki Quote", "Regular")
+lines = (root / "src/quotes.txt").read_text(encoding="utf-8").splitlines()
+footer = "".join(line.strip() for line in lines if not line.strip().startswith("#"))
+if footer:
+    build(sys.argv[2], footer, "Yozuki Footer", "Regular")

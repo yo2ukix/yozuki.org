@@ -32,12 +32,19 @@
 </script>
 
 <style>
+  @font-face {
+    font-family: "Yozuki Footer";
+    src: url("/fonts/yozuki-footer.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
   button {
     align-self: center;
     max-width: min(100%, 46rem);
     padding: 10px 12px;
     margin-top: 32px;
-    color: var(--sub);
+    font-family: "Yozuki Footer", "Source Han Serif CN VF", "Source Han Serif SC", "Source Han Serif JP VF", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+    color: color-mix(in srgb, var(--sub) 86%, var(--bg));
     font-size: 15px;
     line-height: 1.9;
     overflow-wrap: anywhere;

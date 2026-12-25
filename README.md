@@ -49,3 +49,5 @@ python3 -m venv .venv
 ## 页脚句子
 
 编辑 `src/quotes.txt`，每行一句，出处可直接写在句末。空行、重复句子和以 # 开头的行会被忽略。内容会随网站公开。没有句子时隐藏，只有一句时固定显示，两句以上可点击更换。
+
+页脚也使用思源宋体。更新 src/quotes.txt 后可用同一命令重新生成 public/fonts/yozuki-footer.woff2。未收录的新字会回退到本地宋体。
