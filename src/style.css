@@ -2,7 +2,8 @@
 @import "@fontsource/maple-mono/latin-400.css";
 
 @theme {
-  --font-mono: "Maple Mono", "LXGW ZhiSong CL", "霞鹜致宋 CL", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --font-mono: "Maple Mono", "DengXian", "等线", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display: "Maple Mono", "LXGW ZhiSong CL", "霞鹜致宋 CL", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   --font-sans: var(--font-mono);
 }
 
