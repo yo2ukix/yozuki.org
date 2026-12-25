@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   BookOpen,
   ArrowDown,
-  FolderOpen,
 } from "lucide-astro";
 const sections = [
   "about",
@@ -59,12 +58,9 @@ const sections = [
           <div class="accent mb-3">{p.user}</div>
           <dl class="font-mono">
             <dt>name</dt>
-            <dd>
-              {p.displayName}{" "}
-              <span class="text-sm text-[var(--sub)]">
-                # alias {p.aliases.join("、")}
-              </span>
-            </dd>
+            <dd>{p.displayName}</dd>
+            <dt>aliases</dt>
+            <dd>{p.aliases.join("、")}</dd>
             <dt>based</dt>
             <dd>{p.location}</dd>
             <dt>role</dt>
@@ -77,21 +73,9 @@ const sections = [
           <h2>
             tree skills/ <small># 技术栈</small>
           </h2>
-          <div class="flex items-center gap-2 font-mono accent">
-            <FolderOpen size={18} />
-            skills/
-          </div>
-          {p.skills.map(([group, ...items], i) => (
-            <div class="branch flex items-baseline flex-wrap gap-2 font-mono text-sm">
-              <span aria-hidden="true">
-                {i === p.skills.length - 1 ? "└──" : "├──"}
-              </span>
-              {group}
-              {items.map((item) => (
-                <code>{item}</code>
-              ))}
-            </div>
-          ))}
+          <ul class="list-disc pl-5 space-y-2">
+            {p.skills.map((item) => <li>{item}</li>)}
+          </ul>
         </section>
         {p.projects.length > 0 && (
           <section id="projects">

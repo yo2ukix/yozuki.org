@@ -99,14 +99,9 @@ small {
   margin-left: 8px;
 }
 section p,
-.branch span,
 time {
   color: var(--sub);
 }
-.branch {
-  margin: 17px 0 0 6px;
-}
-.branch code,
 .tag,
 article :not(pre) > code {
   background: var(--chip);
@@ -114,9 +109,6 @@ article :not(pre) > code {
   border-radius: 5px;
   color: var(--blue);
   font-size: 13px;
-}
-.branch code:last-child {
-  margin-right: 0;
 }
 input,
 .tabs a,
@@ -199,9 +191,6 @@ dialog::backdrop {
   }
   .row {
     display: block;
-  }
-  .branch {
-    gap: 5px;
   }
 }
 .post-body[data-repeat] > h1:first-child {

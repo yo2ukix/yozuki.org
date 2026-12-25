@@ -11,10 +11,7 @@ export const profile = {
   aliases: ["yx", "夜宵", "往昔难忆"],
   role: "学生",
   languages: ["中文", "English", "日本語"],
-  skills: [
-    ["基础", "Python", "C"],
-    ["日常实践", "Linux", "服务器维护"],
-  ],
+  skills: ["日常使用 Linux", "维护自己的服务器", "用 Python 和 C 写过一些基础程序"],
   misc: ["VOCALOID", "Project SEKAI", "Arknights"],
   projects: [] as { name: string; url: string }[],
 };
