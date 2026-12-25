@@ -208,3 +208,12 @@ header nav { flex-shrink: 0; }
   .path { font-size: 14px; }
   header { min-height: var(--header-height); height: auto; }
 }
+
+/* Compact desktop reading layout. Keep mobile text and controls at native size. */
+@media (min-width: 761px) {
+  .profile .content,
+  main > article,
+  main > section {
+    zoom: 0.8;
+  }
+}

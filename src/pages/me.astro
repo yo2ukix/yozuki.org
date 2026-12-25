@@ -22,9 +22,8 @@ const sections = [
     <div class="hero" id="top">
       <div class="font-mono accent">&gt; whoami</div>
       <h1>
-        {p.displayName}
-        <span class="accent"> / </span>
-        {p.name}
+        <span>{p.displayName}</span>
+        <span class="english-name"><span class="accent">/</span> {p.name}</span>
       </h1>
       <p class="flex items-center gap-2"><MapPin size={17} aria-hidden="true" />{p.location}</p>
       <blockquote class="mt-5">“{p.quote}”</blockquote>
@@ -146,10 +145,21 @@ const sections = [
     font-family: var(--font-display);
   }
   .hero h1 {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
     font-size: clamp(32px, 10vw, 90px);
     line-height: 1.15;
     letter-spacing: -0.065em;
     margin: 10px 0 16px;
+  }
+  .english-name {
+    font-size: 16px;
+    letter-spacing: normal;
+  }
+  .hero blockquote {
+    font-size: clamp(18px, 1.5vw, 20px);
+    text-wrap: balance;
   }
   .hero p {
     color: var(--sub);
