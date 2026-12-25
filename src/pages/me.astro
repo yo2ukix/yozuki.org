@@ -110,8 +110,14 @@ const sections = [
     margin: auto;
   }
   .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100dvh - var(--header-height));
+    scroll-margin-top: var(--header-height);
     position: relative;
-    padding: clamp(55px, 10vh, 120px) 0 clamp(60px, 11vh, 135px);
+    padding: 16px 0 min(16vh, var(--header-height));
     border-bottom: 1px solid var(--line);
   }
   .hero h1 {

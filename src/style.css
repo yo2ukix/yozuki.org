@@ -1,5 +1,6 @@
 @import "tailwindcss";
 :root {
+  --header-height: 84px;
   --bg: #090f1c;
   --card: #101928;
   --line: #233148;
@@ -36,7 +37,7 @@ main {
   flex: 1;
 }
 header {
-  height: 84px;
+  height: var(--header-height);
 }
 footer {
   margin-top: 40px;
@@ -182,8 +183,8 @@ dialog::backdrop {
   body {
     padding: 0 14px;
   }
-  header {
-    height: 68px;
+  :root {
+    --header-height: 68px;
   }
   nav {
     gap: 14px !important;
