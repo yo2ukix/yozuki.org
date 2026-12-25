@@ -12,9 +12,9 @@ export const profile = {
   languages: ["中文", "English", "日本語"],
   skills: [
     ["Languages", "Python, C, Go"],
-    ["Web & Infra", "HTML/CSS/JS, Linux, Docker, Git/SSH"],
-    ["Learning", "Vue.js, Rust, SQL"],
+    ["Web & Infra", "HTML / CSS / JS, Linux, Docker, Git / SSH"],
+    ["Learning", "Vue.js, SQL, Rust"],
   ],
-  likes: ["VOCALOID", "Project SEKAI", "Arknights"],
+  likes: ["- VOCALOID / Synthesizer V", "- Project SEKAI", "- Arknights"],
   projects: [] as { name: string; url: string }[],
 };
