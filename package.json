@@ -12,7 +12,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "fonts": "node scripts/fonts.mjs",
+    "prebuild": "node scripts/fonts.mjs --optional"
   },
   "devDependencies": {
     "@types/suncalc": "^1.9.2"

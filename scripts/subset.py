@@ -1,4 +1,4 @@
-"""Build the two OFL display subsets. See README for source files."""
+"""Build the OFL display subsets. See README for source files."""
 import json
 import subprocess
 import sys
