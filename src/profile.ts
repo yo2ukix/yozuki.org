@@ -11,10 +11,9 @@ export const profile = {
   role: "学生",
   languages: ["中文", "English", "日本語"],
   skills: [
-    ["Languages", "Python, C"],
-    ["Frontend", "HTML, CSS, JavaScript"],
-    ["Infrastructure", "Linux, Docker, SSH"],
-    ["Learning", "Go, TypeScript, Astro"],
+    ["Languages", "Python, C, Go"],
+    ["Web & Infra", "HTML/CSS/JS, Linux, Docker, Git/SSH"],
+    ["Learning", "Vue.js, Rust, SQL"],
   ],
   misc: ["VOCALOID", "Project SEKAI", "Arknights"],
   projects: [] as { name: string; url: string }[],
