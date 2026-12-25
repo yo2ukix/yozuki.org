@@ -15,6 +15,6 @@ export const profile = {
     ["Web & Infra", "HTML/CSS/JS, Linux, Docker, Git/SSH"],
     ["Learning", "Vue.js, Rust, SQL"],
   ],
-  misc: ["VOCALOID", "Project SEKAI", "Arknights"],
+  likes: ["VOCALOID", "Project SEKAI", "Arknights"],
   projects: [] as { name: string; url: string }[],
 };
