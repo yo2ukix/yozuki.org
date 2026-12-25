@@ -6,6 +6,7 @@ dist/
 !.env.example
 *.log
 public/files/*
+!public/files/.gitkeep
 src/posts/*/assets/
 
 .venv/

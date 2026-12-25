@@ -49,8 +49,8 @@ const tags = [...new Set(posts.flatMap((p) => p.tags))];
         </div>
       ))}
     </div>
-    <p id="empty" hidden>
-      没有匹配的文章。
+    <p id="empty" hidden={posts.length > 0}>
+      {posts.length ? "没有匹配的文章。" : "暂时还没有文章。"}
     </p>
   </section>
   <script>
