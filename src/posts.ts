@@ -1,4 +1,4 @@
-import {postDate} from "./post-date";
+import { postDate } from "./post-date";
 import type { MarkdownInstance } from "astro";
 import { statSync } from "node:fs";
 import { z } from "astro/zod";
@@ -16,7 +16,13 @@ const metadata = z.object({
 function attachment(name: string, path: string) {
   if (!name || /[\\/]/.test(name) || name.startsWith("."))
     throw new Error(path + " 附件必须是 public/files 下的文件名");
-  const info = statSync("public/files/" + name, { throwIfNoEntry: false });
+  const local =
+    path.endsWith("/index.md") &&
+    statSync("src/" + path.slice(2, -8) + "assets/" + name, {
+      throwIfNoEntry: false,
+    });
+  const info =
+    local || statSync("public/files/" + name, { throwIfNoEntry: false });
   if (!info?.isFile())
     throw new Error(path + " 找不到附件 public/files/" + name);
   const unit = Math.min(
@@ -25,6 +31,7 @@ function attachment(name: string, path: string) {
   );
   return {
     name,
+    href: (local ? "./assets/" : "/files/") + encodeURIComponent(name),
     size:
       (info.size / 1024 ** unit).toFixed(unit ? 1 : 0) +
       " " +
@@ -33,7 +40,7 @@ function attachment(name: string, path: string) {
 }
 
 const files = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
-  "./posts/*.md",
+  ["./posts/*.md", "./posts/*/index.md"],
   { eager: true },
 );
 export const posts = Object.entries(files)
@@ -42,8 +49,8 @@ export const posts = Object.entries(files)
     if (!result.success)
       throw new Error(path + " 文章信息有误 " + result.error.message);
     const meta = result.data;
-    const slug = path.split("/").pop()!.slice(0, -3);
-    const heading = page.getHeadings().find(h => h.depth === 1)?.text;
+    const slug = path.slice("./posts/".length).replace(/(\/index)?\.md$/, "");
+    const heading = page.getHeadings().find((h) => h.depth === 1)?.text;
     const title = meta.title ?? (heading || slug);
     const date = meta.date ?? postDate(page.file);
     const names = new Set(meta.file ? [meta.file, ...meta.files] : meta.files);
@@ -58,8 +65,13 @@ export const posts = Object.entries(files)
         words,
         tags: [...tags],
         attachments: [...names].map((name) => attachment(name, path)),
-        slug, title, date,
+        slug,
+        title,
+        date,
       },
     ];
   })
   .sort((a, b) => b.date.localeCompare(a.date));
+
+if (new Set(posts.map((p) => p.slug)).size !== posts.length)
+  throw new Error("同名文章冲突，请检查单文件与目录名");

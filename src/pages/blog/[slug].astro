@@ -7,8 +7,7 @@ export function getStaticPaths() {
   return posts.map((p, i) => ({ params: { slug: p.slug }, props: { i } }));
 }
 const { i } = Astro.props;
-const { page, title, date, tags, attachments, words, updated } =
-  posts[i];
+const { page, title, date, tags, attachments, words, updated } = posts[i];
 const { Content } = page;
 const headings = page.getHeadings().filter((h) => h.depth === 2);
 ---
@@ -46,14 +45,15 @@ const headings = page.getHeadings().filter((h) => h.depth === 2);
         ))}
       </aside>
     )}
-    <div class="post-body" data-repeat={page.getHeadings()[0]?.text === title ? "" : undefined}><Content /></div>
-    {attachments.map(({ name, size }) => (
+    <div
+      class="post-body"
+      data-repeat={page.getHeadings()[0]?.text === title ? "" : undefined}
+    >
+      <Content />
+    </div>
+    {attachments.map(({ name, size, href }) => (
       <aside class="flex items-center justify-between gap-2 flex-wrap">
-        <a
-          class="flex items-center gap-2 flex-wrap"
-          download
-          href={"/files/" + encodeURIComponent(name)}
-        >
+        <a class="flex items-center gap-2 flex-wrap" download href={href}>
           <Download size={18} />
           下载 {name} <small>{size}</small>
         </a>
