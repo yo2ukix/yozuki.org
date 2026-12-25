@@ -1,0 +1,86 @@
+---
+import Layout from "../Layout.astro";
+import { profile as p } from "../profile";
+import {
+  Github,
+  ArrowUpRight,
+  BookOpen,
+  Folder,
+  FolderOpen,
+} from "lucide-astro";
+---
+
+<Layout title="Me">
+  <div class="hero">
+    <div class="relative">
+      <div class="font-mono accent">
+        <b>❯</b> whoami
+      </div>
+      <h1>
+        {p.name}
+        <span class="accent">_</span>
+      </h1>
+      <p>{p.bio}</p>
+      <div class="flex gap-3 mt-6">
+        <a href={p.github}>
+          <Github size={17} /> GitHub <ArrowUpRight size={14} />
+        </a>
+        <a href="/blog/">
+          <BookOpen size={17} /> Blog
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="grid md:grid-cols-2 gap-5 mt-5">
+    <section>
+      <h2>
+        fastfetch <small># 关于我</small>
+      </h2>
+      <div class="flex items-center gap-5 mb-5">
+        <div class="font-mono text-sm leading-7">
+          {p.facts.map(([key, value]) => (
+            <div>
+              <span class="accent">{key}</span>: {value}
+            </div>
+          ))}
+        </div>
+      </div>
+      <p>{p.about}</p>
+    </section>
+    <section>
+      <h2>
+        tree skills/ <small># 技术栈</small>
+      </h2>
+      <div class="font-mono flex items-center gap-2 accent">
+        <FolderOpen size={18} />
+        skills/
+      </div>
+      {p.skills.map(([group, ...items], i) => (
+        <div class="branch flex items-center flex-wrap gap-2 font-mono text-sm">
+          <span>{i === p.skills.length - 1 ? "└──" : "├──"}</span>
+          <Folder size={16} class="accent" />
+          {group}
+          {items.map((item) => (
+            <code>{item}</code>
+          ))}
+        </div>
+      ))}
+    </section>
+    {p.projects.length > 0 && (
+      <section>
+        <h2>
+          ls projects/ <small># 项目</small>
+        </h2>
+        {p.projects.map((project) => (
+          <a href={project.url}>{project.name}</a>
+        ))}
+      </section>
+    )}
+    <section class="md:col-span-2">
+      <h2>
+        cat misc.md <small># 技术之外</small>
+      </h2>
+      <p>{p.misc}</p>
+    </section>
+  </div>
+</Layout>

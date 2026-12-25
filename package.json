@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "lucide-astro": "^0.556.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  }
+}

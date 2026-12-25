@@ -1,0 +1,212 @@
+@import "tailwindcss";
+:root {
+  --bg: #090f1c;
+  --card: #101928;
+  --line: #233148;
+  --txt: #e9f0ff;
+  --sub: #acbad0;
+  --blue: #80cdff;
+  --chip: #1c2b42;
+  color-scheme: dark;
+}
+.light {
+  --bg: #f4f7fc;
+  --card: white;
+  --line: #dae3ef;
+  --txt: #182943;
+  --sub: #475b74;
+  --blue: #096caa;
+  --chip: #eaf2fc;
+  color-scheme: light;
+}
+body {
+  max-width: 1120px;
+  padding: 0 24px;
+  margin: auto;
+  background: var(--bg);
+  color: var(--txt);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font:
+    16px/1.7 system-ui,
+    sans-serif;
+}
+main {
+  flex: 1;
+}
+header {
+  height: 84px;
+}
+footer {
+  margin-top: 40px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  color: var(--sub);
+  font: 14px monospace;
+}
+button {
+  cursor: pointer;
+}
+nav a {
+  color: var(--sub);
+}
+nav a[aria-current] {
+  color: var(--blue);
+  box-shadow: 0 2px var(--blue);
+}
+#theme {
+  border-left: 1px solid var(--line);
+  padding-left: 21px;
+}
+.light #theme svg:first-child,
+html:not(.light) #theme svg:last-child {
+  display: none;
+}
+.accent,
+a:hover,
+button:hover,
+h2:before,
+article a {
+  color: var(--blue);
+}
+.hero,
+section {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card);
+}
+.hero {
+  padding: 24px;
+}
+.hero h1 {
+  font: bold 36px/1.5 monospace;
+}
+.hero a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+section {
+  padding: 26px 30px;
+}
+h2 {
+  font: bold 20px/1.5 monospace;
+  margin-bottom: 20px;
+}
+h2:before {
+  content: "❯ ";
+}
+small {
+  color: var(--sub);
+  font: 14px system-ui;
+  margin-left: 8px;
+}
+section p,
+.branch span,
+time {
+  color: var(--sub);
+}
+.branch {
+  margin: 17px 0 0 6px;
+}
+.branch code,
+.tag,
+article :not(pre) > code {
+  background: var(--chip);
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--blue);
+  font-size: 13px;
+}
+.branch code:last-child {
+  margin-right: 0;
+}
+input,
+.tabs a,
+summary {
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+input {
+  border: 1px solid var(--line);
+  max-width: 100%;
+}
+.tabs a.active,
+.tag.active,
+summary {
+  background: var(--chip);
+  color: var(--blue);
+}
+summary {
+  cursor: pointer;
+  margin-top: 12px;
+}
+.row {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+article {
+  max-width: 780px;
+  margin: auto;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+article h1 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+article h2 {
+  margin: 28px 0 12px;
+}
+article p,
+article pre,
+article aside {
+  margin: 18px 0;
+}
+article pre,
+article aside {
+  padding: 18px;
+  border-radius: 10px;
+  overflow: auto;
+  background: var(--card);
+}
+article ul,
+article ol {
+  list-style: revert;
+  padding-left: 24px;
+}
+article img {
+  cursor: zoom-in;
+}
+dialog {
+  margin: auto;
+  background: transparent;
+}
+dialog::backdrop {
+  background: #000b;
+}
+@media (max-width: 760px) {
+  body {
+    padding: 0 14px;
+  }
+  header {
+    height: 68px;
+  }
+  nav {
+    gap: 14px !important;
+  }
+  section {
+    padding: 21px 16px;
+  }
+  .row {
+    display: block;
+  }
+  .branch {
+    gap: 5px;
+  }
+}

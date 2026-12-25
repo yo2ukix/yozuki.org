@@ -1,0 +1,68 @@
+---
+import "./style.css";
+import { Sun, Moon, ArrowUpRight } from "lucide-astro";
+import { profile } from "./profile";
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {profile.name}</title>
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle(
+          "light",
+          localStorage.theme === "light",
+        );
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="flex items-center justify-between">
+      <a
+        href="/me/"
+        class="font-mono font-bold text-lg flex gap-2 items-center"
+      >
+        <span class="accent text-2xl">❯</span> ~/{profile.name.toLowerCase()}
+      </a>
+      <nav class="flex items-center gap-6 font-mono">
+        {["Me", "Blog"].map((label) => (
+          <a
+            href={"/" + label.toLowerCase() + "/"}
+            aria-current={
+              Astro.url.pathname.startsWith("/" + label.toLowerCase())
+                ? "page"
+                : undefined
+            }
+          >
+            {label}
+          </a>
+        ))}
+        <button id="theme" aria-label="切换深浅色">
+          <Sun size={19} />
+          <Moon size={19} />
+        </button>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="flex justify-between items-center">
+      <span>
+        © {new Date().getFullYear()} {profile.name}
+      </span>
+      <a class="flex gap-2 items-center" href={profile.github}>
+        联系我 · GitHub <ArrowUpRight size={15} />
+      </a>
+    </footer>
+    <script>
+      document.querySelector("#theme")!.addEventListener("click", () => {
+        const light = document.documentElement.classList.toggle("light");
+        localStorage.theme = light ? "light" : "dark";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+---
+import Layout from "../../Layout.astro";
+import { posts } from "../../posts";
+const tags = [...new Set(posts.flatMap((p) => p.tags))];
+---
+
+<Layout title="Blog">
+  <section>
+    <h2 id="command">ls -lt posts/</h2>
+    <div class="flex flex-wrap gap-3 justify-between">
+      <div class="tabs flex">
+        {["时间线", "日期归档", "标签归档"].map((name, i) => (
+          <a href={"?view=" + ["time", "date", "tags"][i]}>{name}</a>
+        ))}
+      </div>
+      <input type="search" placeholder="搜索文章…" aria-label="搜索文章" />
+    </div>
+    <div id="tags" class="flex flex-wrap gap-3 my-5">
+      {tags.map((t) => (
+        <a
+          class="tag"
+          data-tag={t}
+          href={"?view=tags&tag=" + encodeURIComponent(t)}
+        >
+          #{t} · {posts.filter((p) => p.tags.includes(t)).length}
+        </a>
+      ))}
+    </div>
+    <div id="rows">
+      {posts.map((p) => (
+        <div class="row" data-text={p.page.rawContent().toLowerCase()}>
+          <time class="font-mono text-sm">{p.date}</time>
+          <div>
+            <a class="font-bold text-lg" href={"/blog/" + p.slug + "/"}>
+              {p.draft && "草稿 · "}
+              {p.title}
+            </a>
+            <div class="flex gap-2 mt-2">
+              {p.tags.map((t) => (
+                <a
+                  class="tag"
+                  data-tag={t}
+                  href={"?view=tags&tag=" + encodeURIComponent(t)}
+                >
+                  #{t}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p id="empty" hidden>
+      没有匹配的文章。
+    </p>
+  </section>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const view = query.get("view") || "time";
+    const tag = query.get("tag");
+    const input = document.querySelector("input")!;
+    input.value = query.get("q") || "";
+    const list = document.getElementById("rows")!;
+    const rows = Array.from(document.querySelectorAll<HTMLElement>(".row"));
+    const tabs = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>(".tabs a"),
+    );
+    const index = Math.max(0, ["time", "date", "tags"].indexOf(view));
+    tabs[index].classList.add("active");
+    document.querySelector("#command")!.textContent = [
+      "ls -lt posts/",
+      "tree archives/",
+      "ls tags/",
+    ][index];
+    document.getElementById("tags")!.hidden = view !== "tags" && !tag;
+    function render() {
+      list.replaceChildren();
+      const years = new Map<string, HTMLDetailsElement>();
+      const groups = new Map<string, HTMLDetailsElement>();
+      for (const row of rows) {
+        if (
+          tag &&
+          ![...row.querySelectorAll<HTMLElement>("a.tag")].some(
+            (a) => a.dataset.tag === tag,
+          )
+        )
+          continue;
+        if (
+          !(row.textContent + row.dataset.text)
+            .toLowerCase()
+            .includes(input.value.trim().toLowerCase())
+        )
+          continue;
+        if (view !== "date") {
+          list.append(row);
+          continue;
+        }
+        const month = row.querySelector("time")!.textContent!.slice(0, 7);
+        const year = month.slice(0, 4);
+        if (!years.has(year)) {
+          const section = document.createElement("details");
+          section.open = !years.size || !!input.value;
+          section.append(document.createElement("summary"));
+          years.set(year, section);
+          list.append(section);
+        }
+        if (!groups.has(month)) {
+          const group = document.createElement("details");
+          group.open = groups.size === 0 || !!input.value;
+          const summary = document.createElement("summary");
+          summary.textContent = month;
+          group.append(summary);
+          groups.set(month, group);
+          years.get(year)!.append(group);
+        }
+        groups.get(month)!.append(row);
+      }
+      for (const [year, section] of years)
+        section.querySelector("summary")!.textContent =
+          year + " 年 · " + section.querySelectorAll(".row").length + " 篇";
+      for (const [month, section] of groups)
+        section.querySelector("summary")!.textContent =
+          month.slice(5) +
+          " 月 · " +
+          section.querySelectorAll(".row").length +
+          " 篇";
+      document.getElementById("empty")!.hidden = !!list.childElementCount;
+      for (const a of [
+        ...tabs,
+        ...document.querySelectorAll<HTMLAnchorElement>(".tag"),
+      ]) {
+        const url = new URL(a.href);
+        if (input.value) url.searchParams.set("q", input.value);
+        else url.searchParams.delete("q");
+        if (a.dataset.tag === tag) {
+          a.classList.add("active");
+          url.searchParams.delete("tag");
+        }
+        if (!a.dataset.tag && tag) url.searchParams.set("tag", tag);
+        a.href = url.href;
+      }
+    }
+    input.oninput = () => {
+      if (input.value) query.set("q", input.value);
+      else query.delete("q");
+      history.replaceState(null, "", "?" + query);
+      render();
+    };
+    render();
+  </script>
+</Layout>
