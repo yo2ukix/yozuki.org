@@ -207,3 +207,14 @@ dialog::backdrop {
 .post-body[data-repeat] > h1:first-child {
   display: none;
 }
+.path {
+  min-width: 0;
+  margin-right: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+header nav { flex-shrink: 0; }
+@media (max-width: 540px) {
+  .path { font-size: 14px; }
+  header { min-height: var(--header-height); height: auto; }
+}

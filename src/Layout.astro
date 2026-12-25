@@ -3,6 +3,9 @@ import "./style.css";
 import { Sun, Moon, ArrowUpRight } from "lucide-astro";
 import { profile } from "./profile";
 const { title } = Astro.props;
+const segments = Astro.url.pathname.split("/").filter(Boolean);
+const root = "~/" + profile.name.toLowerCase();
+const path = [root, ...segments.map(decodeURIComponent)].join("/");
 ---
 
 <!doctype html>
@@ -22,12 +25,11 @@ const { title } = Astro.props;
   </head>
   <body>
     <header class="flex items-center justify-between">
-      <a
-        href="/me/"
-        class="font-mono text-lg"
-      >
-        <span class="accent">&gt;</span> ~/{profile.name.toLowerCase()}
-      </a>
+      <div class="path font-mono text-lg" aria-label="当前路径" title={path}>
+        <span class="accent" aria-hidden="true">&gt; </span><a href="/">{root}</a>{segments.map((segment, index) => index === segments.length - 1
+          ? <span aria-current="page">/{decodeURIComponent(segment)}</span>
+          : <a href={"/" + segments.slice(0,index+1).join("/") + "/"}>/{decodeURIComponent(segment)}</a>)}
+      </div>
       <nav class="flex items-center gap-6 font-mono">
         {["Me", "Blog"].map((label) => (
           <a
