@@ -1,5 +1,6 @@
 ---
 import Sky from "./Sky.astro";
+import FooterQuote from "./FooterQuote.astro";
 import "./style.css";
 import { Sun, Moon, ArrowUpRight, Github, BookOpen } from "lucide-astro";
 import { profile } from "./profile";
@@ -64,6 +65,7 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
     <main>
       <slot />
     </main>
+    <FooterQuote />
     <footer class="flex flex-wrap gap-4 justify-between items-center">
       <span>
         © {new Date().getFullYear()} {profile.name}

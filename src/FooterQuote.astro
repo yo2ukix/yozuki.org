@@ -1,0 +1,48 @@
+<button id="footer-quote" type="button" hidden aria-live="polite"></button>
+
+<script>
+  import source from "./quotes.txt?raw";
+
+  const quotes = [...new Set(source.split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line && !line.startsWith("#")))];
+  const button = document.querySelector<HTMLButtonElement>("#footer-quote")!;
+  let current = -1;
+
+  function changeQuote() {
+    // Pick uniformly from all entries except the one currently visible.
+    const count = quotes.length - Number(current >= 0);
+    const next = Math.floor(Math.random() * count);
+    current = current >= 0 && next >= current ? next + 1 : next;
+    button.textContent = quotes[current];
+  }
+
+  if (quotes.length) {
+    changeQuote();
+    button.hidden = false;
+    button.disabled = quotes.length === 1;
+    if (!button.disabled) {
+      button.title = "更换";
+      button.addEventListener("click", changeQuote);
+      window.addEventListener("pageshow", event => {
+        if (event.persisted) changeQuote();
+      });
+    }
+  }
+</script>
+
+<style>
+  button {
+    align-self: center;
+    max-width: min(100%, 46rem);
+    padding: 10px 12px;
+    margin-top: 32px;
+    color: var(--sub);
+    font-size: 15px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  button:enabled:hover, button:focus-visible { color: var(--blue); }
+  button:disabled { cursor: default; }
+</style>

@@ -45,3 +45,7 @@ python3 -m venv .venv
 ```
 
 脚本以 Node.js 22.6+ 读取个人资料。将生成的 public/fonts/yozuki-name.woff2 和 yozuki-quote.woff2 提交即可，部署环境无需 Python 或完整字体。两个子集分别重命名为 Yozuki Name、Yozuki Quote，按 SIL OFL 1.1 分发。字体许可随站点保存在 public/fonts/。中文正文只调用本地字体。
+
+## 页脚句子
+
+编辑 `src/quotes.txt`，每行一句，出处可直接写在句末。空行、重复句子和以 # 开头的行会被忽略。内容会随网站公开。没有句子时隐藏，只有一句时固定显示，两句以上可点击更换。
