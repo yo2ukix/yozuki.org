@@ -28,11 +28,16 @@
   --chip: #eaf2fc;
   color-scheme: light;
 }
+html { background: var(--bg); }
+@media (prefers-reduced-motion: no-preference) {
+  html { transition: background-color .65s ease; }
+  body, header, footer, nav a, .accent, section p, small, h2::before { transition: color .45s ease; }
+}
 body {
   max-width: 1120px;
   padding: 0 24px;
   margin: auto;
-  background: var(--bg);
+  background: transparent;
   color: var(--txt);
   min-height: 100vh;
   display: flex;
