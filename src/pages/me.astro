@@ -10,7 +10,7 @@ import {
 } from "lucide-astro";
 const sections = [
   "about",
-  "skills",
+  ...(p.skills.length ? ["skills"] : []),
   ...(p.projects.length ? ["projects"] : []),
   "misc",
   "contact",
@@ -26,7 +26,6 @@ const sections = [
         <span class="accent"> / </span>
         {p.name}
       </h1>
-      <p>{p.bio}</p>
       <p class="flex items-center gap-2"><MapPin size={17} aria-hidden="true" />{p.location}</p>
       <blockquote class="mt-5">“{p.quote}”</blockquote>
       <div class="flex gap-7 mt-6 font-mono text-sm">
@@ -70,14 +69,16 @@ const sections = [
             <dd>{p.languages.join(" / ")}</dd>
           </dl>
         </section>
-        <section id="skills">
-          <h2>
-            tree skills/ <small># 技术栈</small>
-          </h2>
-          <ul class="list-disc pl-5 space-y-2">
-            {p.skills.map((item) => <li>{item}</li>)}
-          </ul>
-        </section>
+        {p.skills.length > 0 && (
+          <section id="skills">
+            <h2>
+              tree skills/ <small># 技术栈</small>
+            </h2>
+            <ul class="list-disc pl-5 space-y-2">
+              {p.skills.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        )}
         {p.projects.length > 0 && (
           <section id="projects">
             <h2>
