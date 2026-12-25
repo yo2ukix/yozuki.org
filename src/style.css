@@ -91,7 +91,7 @@ h2 {
   margin-bottom: 20px;
 }
 h2:before {
-  content: "❯ ";
+  content: "> ";
 }
 small {
   color: var(--sub);
