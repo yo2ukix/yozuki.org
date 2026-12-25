@@ -72,11 +72,16 @@ const sections = [
         {p.skills.length > 0 && (
           <section id="skills">
             <h2>
-              tree skills/ <small># 技术栈</small>
+              cat stack.yml <small># 技术栈</small>
             </h2>
-            <ul class="list-disc pl-5 space-y-2">
-              {p.skills.map((item) => <li>{item}</li>)}
-            </ul>
+            <dl>
+              {p.skills.map(([category, technologies]) => (
+                <>
+                  <dt>{category}</dt>
+                  <dd>{technologies}</dd>
+                </>
+              ))}
+            </dl>
           </section>
         )}
         {p.projects.length > 0 && (
@@ -210,6 +215,14 @@ const sections = [
     .hero { padding: 8px 0; }
     .hero h1 { font-size: 42px; margin: 4px 0; }
     .hero blockquote, .hero .flex { margin-top: 10px; }
+  }
+  @media (max-width: 480px) {
+    #skills dl {
+      grid-template-columns: 1fr;
+    }
+    #skills dt:not(:first-child) {
+      margin-top: 10px;
+    }
   }
   @media (max-width: 760px) {
     dd {
