@@ -70,25 +70,13 @@ h2:before,
 article a {
   color: var(--blue);
 }
-.hero,
-section {
+main > section {
   border: 1px solid var(--line);
   border-radius: 18px;
   overflow: hidden;
   background: var(--card);
 }
-.hero {
-  padding: 24px;
-}
-.hero h1 {
-  font: bold 36px/1.5 monospace;
-}
-.hero a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-section {
+main > section {
   padding: 26px 30px;
 }
 h2 {
@@ -200,7 +188,7 @@ dialog::backdrop {
   nav {
     gap: 14px !important;
   }
-  section {
+  main > section {
     padding: 21px 16px;
   }
   .row {
@@ -210,4 +198,6 @@ dialog::backdrop {
     gap: 5px;
   }
 }
-.post-body[data-repeat] > h1:first-child { display: none; }
+.post-body[data-repeat] > h1:first-child {
+  display: none;
+}

@@ -5,82 +5,245 @@ import {
   Github,
   ArrowUpRight,
   BookOpen,
-  Folder,
+  ArrowDown,
   FolderOpen,
 } from "lucide-astro";
+const sections = [
+  "about",
+  "skills",
+  ...(p.projects.length ? ["projects"] : []),
+  "misc",
+];
 ---
 
 <Layout title="Me">
-  <div class="hero">
-    <div class="relative">
-      <div class="font-mono accent">
-        <b>❯</b> whoami
-      </div>
+  <div class="profile">
+    <div class="hero" id="top">
+      <div class="font-mono accent">❯ whoami</div>
       <h1>
         {p.name}
         <span class="accent">_</span>
       </h1>
       <p>{p.bio}</p>
-      <div class="flex gap-3 mt-6">
+      <div class="flex gap-7 mt-6 font-mono text-sm">
         <a href={p.github}>
-          <Github size={17} /> GitHub <ArrowUpRight size={14} />
+          <Github size={17} />
+          GitHub
+          <ArrowUpRight size={14} />
         </a>
         <a href="/blog/">
-          <BookOpen size={17} /> Blog
+          <BookOpen size={17} />
+          Blog
         </a>
+      </div>
+      <a class="down" href="#about" aria-label="向下阅读关于我">
+        <ArrowDown size={22} />
+      </a>
+    </div>
+    <div class="content">
+      <nav aria-label="Me 页目录" class="outline-nav font-mono">
+        <a href="#top">~/me</a>
+        {sections.map((id) => (
+          <a href={"#" + id}>{id}</a>
+        ))}
+      </nav>
+      <div>
+        <section id="about">
+          <h2>
+            fastfetch <small># 关于我</small>
+          </h2>
+          <dl class="font-mono">
+            {p.facts.map(([label, value]) => (
+              <>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </>
+            ))}
+          </dl>
+          <p>{p.about}</p>
+        </section>
+        <section id="skills">
+          <h2>
+            tree skills/ <small># 技术栈</small>
+          </h2>
+          <div class="flex items-center gap-2 font-mono accent">
+            <FolderOpen size={18} />
+            skills/
+          </div>
+          {p.skills.map(([group, ...items], i) => (
+            <div class="branch flex items-baseline flex-wrap gap-2 font-mono text-sm">
+              <span aria-hidden="true">
+                {i === p.skills.length - 1 ? "└──" : "├──"}
+              </span>
+              {group}
+              {items.map((item) => (
+                <code>{item}</code>
+              ))}
+            </div>
+          ))}
+        </section>
+        {p.projects.length > 0 && (
+          <section id="projects">
+            <h2>
+              ls projects/ <small># 项目</small>
+            </h2>
+            {p.projects.map((project) => (
+              <a class="block" href={project.url}>
+                {project.name} ↗
+              </a>
+            ))}
+          </section>
+        )}
+        <section id="misc">
+          <h2>
+            cat misc.md <small># 技术之外</small>
+          </h2>
+          <p>{p.misc}</p>
+        </section>
       </div>
     </div>
   </div>
-  <div class="grid md:grid-cols-2 gap-5 mt-5">
-    <section>
-      <h2>
-        fastfetch <small># 关于我</small>
-      </h2>
-      <div class="flex items-center gap-5 mb-5">
-        <div class="font-mono text-sm leading-7">
-          {p.facts.map(([key, value]) => (
-            <div>
-              <span class="accent">{key}</span>: {value}
-            </div>
-          ))}
-        </div>
-      </div>
-      <p>{p.about}</p>
-    </section>
-    <section>
-      <h2>
-        tree skills/ <small># 技术栈</small>
-      </h2>
-      <div class="font-mono flex items-center gap-2 accent">
-        <FolderOpen size={18} />
-        skills/
-      </div>
-      {p.skills.map(([group, ...items], i) => (
-        <div class="branch flex items-center flex-wrap gap-2 font-mono text-sm">
-          <span>{i === p.skills.length - 1 ? "└──" : "├──"}</span>
-          <Folder size={16} class="accent" />
-          {group}
-          {items.map((item) => (
-            <code>{item}</code>
-          ))}
-        </div>
-      ))}
-    </section>
-    {p.projects.length > 0 && (
-      <section>
-        <h2>
-          ls projects/ <small># 项目</small>
-        </h2>
-        {p.projects.map((project) => (
-          <a href={project.url}>{project.name}</a>
-        ))}
-      </section>
-    )}
-    <section class="md:col-span-2">
-      <h2>
-        cat misc.md <small># 技术之外</small>
-      </h2>
-      <p>{p.misc}</p>
-    </section>
-  </div>
 </Layout>
+<style>
+  .profile {
+    max-width: 960px;
+    margin: auto;
+  }
+  .hero {
+    position: relative;
+    padding: clamp(55px, 10vh, 120px) 0 clamp(60px, 11vh, 135px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1 {
+    font: 700 clamp(56px, 8vw, 90px)/1.15 monospace;
+    letter-spacing: -0.065em;
+    margin: 10px 0 16px;
+  }
+  .hero p {
+    color: var(--sub);
+    font-size: clamp(16px, 2vw, 20px);
+  }
+  .hero a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .down {
+    position: absolute;
+    right: 0;
+    bottom: 32px;
+    padding: 10px;
+    color: var(--sub);
+  }
+  .content {
+    display: grid;
+    grid-template-columns: 22% minmax(0, 1fr);
+    gap: 4%;
+    padding: 62px 0;
+  }
+  .outline-nav {
+    position: sticky;
+    top: 44px;
+    align-self: start;
+    display: grid;
+    font-size: 15px;
+  }
+  .outline-nav a {
+    padding: 6px 18px;
+    border-left: 1px solid var(--line);
+  }
+  .outline-nav a:first-child {
+    font-weight: bold;
+    color: var(--txt);
+  }
+  .outline-nav a[aria-current] {
+    border-color: var(--blue);
+    color: var(--blue);
+    box-shadow: none;
+  }
+  section {
+    scroll-margin-top: 44px;
+  }
+  section + section {
+    margin-top: 76px;
+  }
+  section p {
+    max-width: 38em;
+    line-height: 1.95;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px 24px;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+  dt {
+    color: var(--blue);
+  }
+  dt:after {
+    content: ":";
+  }
+  @media (max-width: 760px) {
+    .profile {
+      padding: 0 6px;
+    }
+    .content {
+      display: block;
+      padding: 0 0 30px;
+    }
+    .outline-nav {
+      display: flex;
+      top: 0;
+      background: var(--bg);
+      overflow: auto;
+      padding: 14px 0;
+      margin-bottom: 34px;
+      font-size: 13px;
+      gap: 18px !important;
+    }
+    .outline-nav a {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 4px 0;
+    }
+    section {
+      scroll-margin-top: 80px;
+    }
+    section + section {
+      margin-top: 54px;
+    }
+  }
+</style>
+<script>
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>(".outline-nav a"),
+  ];
+  const targets = links.map((a) => document.getElementById(a.hash.slice(1))!);
+  function markSection() {
+    const end =
+      window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const selected = links.findIndex((link) => link.hash === location.hash);
+    const current =
+      end && selected > 0 && targets[selected].getBoundingClientRect().top >= 0
+        ? selected
+        : end && window.scrollY > 0
+          ? links.length - 1
+          : targets.reduce(
+              (n, t, i) =>
+                t.getBoundingClientRect().top <=
+                Math.max(100, innerHeight * 0.33)
+                  ? i
+                  : n,
+              0,
+            );
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  markSection();
+  addEventListener("scroll", markSection, { passive: true });
+  addEventListener("resize", markSection);
+  addEventListener("hashchange", markSection);
+</script>
