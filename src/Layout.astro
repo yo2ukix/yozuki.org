@@ -1,6 +1,6 @@
 ---
 import "./style.css";
-import { Sun, Moon, ArrowUpRight } from "lucide-astro";
+import { Sun, Moon, ArrowUpRight, Github, BookOpen } from "lucide-astro";
 import { profile } from "./profile";
 const { title } = Astro.props;
 const segments = Astro.url.pathname.split("/").filter(Boolean);
@@ -62,13 +62,21 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
     <main>
       <slot />
     </main>
-    <footer class="flex justify-between items-center">
+    <footer class="flex flex-wrap gap-4 justify-between items-center">
       <span>
         © {new Date().getFullYear()} {profile.name}
       </span>
-      <a class="flex gap-2 items-center" href="/me/#contact">
-        联系我 <ArrowUpRight size={15} />
-      </a>
+      <div class="flex items-center gap-5 ml-auto">
+        <a class="flex gap-2 items-center" href={profile.github}>
+          <Github size={16} /> GitHub
+        </a>
+        <a class="flex gap-2 items-center" href="/blog/">
+          <BookOpen size={16} /> Blog
+        </a>
+        <a class="flex gap-2 items-center" href="/me/#contact">
+          联系我 <ArrowUpRight size={15} />
+        </a>
+      </div>
     </footer>
     <script>
       document.querySelector("#theme")!.addEventListener("click", () => {
