@@ -26,9 +26,19 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
   <body>
     <header class="flex items-center justify-between">
       <div class="path font-mono text-lg" aria-label="当前路径" title={path}>
-        <span class="accent" aria-hidden="true">&gt; </span><a href="/">{root}</a>{segments.map((segment, index) => index === segments.length - 1
-          ? <span aria-current="page">/{decodeURIComponent(segment)}</span>
-          : <a href={"/" + segments.slice(0,index+1).join("/") + "/"}>/{decodeURIComponent(segment)}</a>)}
+        <span class="accent" aria-hidden="true">
+          &gt;{" "}
+        </span>
+        <a href="/">{root}</a>
+        {segments.map((segment, index) =>
+          index === segments.length - 1 ? (
+            <span aria-current="page">/{decodeURIComponent(segment)}</span>
+          ) : (
+            <a href={"/" + segments.slice(0, index + 1).join("/") + "/"}>
+              /{decodeURIComponent(segment)}
+            </a>
+          ),
+        )}
       </div>
       <nav class="flex items-center gap-6 font-mono">
         {["Me", "Blog"].map((label) => (
@@ -56,8 +66,8 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
       <span>
         © {new Date().getFullYear()} {profile.name}
       </span>
-      <a class="flex gap-2 items-center" href={profile.github}>
-        联系我 · GitHub <ArrowUpRight size={15} />
+      <a class="flex gap-2 items-center" href="/me/#contact">
+        联系我 <ArrowUpRight size={15} />
       </a>
     </footer>
     <script>

@@ -1,19 +1,20 @@
 export const profile = {
   name: "Yozuki",
+  displayName: "夜月",
   github: "https://github.com/yo2ukix",
-  bio: "喜欢 Linux、运维和开源技术。",
-  about:
-    "平时维护着自己的服务器，也在学习前端开发。这里记录我搭建服务、写代码和折腾 Linux 的过程。",
-  facts: [
-    ["OS", "Linux"],
-    ["Focus", "Self-hosting"],
-    ["Learning", "Web Development"],
-  ],
+  githubLabel: "yx@yo2ukix",
+  email: "yozukix@outlook.com",
+  bio: "大学生 / Linux 爱好者",
+  location: "中国上海",
+  quote: "不是因为看见才相信，而是因为相信才看见。",
+  user: "yozuki@yx",
+  aliases: ["yx", "夜宵", "往昔难忆"],
+  role: "学生",
+  languages: ["中文", "English", "日本語"],
   skills: [
-    ["Languages", "Python", "C"],
-    ["Infrastructure", "Linux", "SSH"],
-    ["Learning", "Astro", "TypeScript", "Tailwind CSS"],
+    ["基础", "Python", "C"],
+    ["日常实践", "Linux", "服务器维护"],
   ],
-  misc: "喜欢月亮、夜空，还有雨落在窗边的声音。",
+  misc: ["VOCALOID", "Project SEKAI", "Arknights"],
   projects: [] as { name: string; url: string }[],
 };

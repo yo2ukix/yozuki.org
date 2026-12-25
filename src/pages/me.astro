@@ -13,6 +13,7 @@ const sections = [
   "skills",
   ...(p.projects.length ? ["projects"] : []),
   "misc",
+  "contact",
 ];
 ---
 
@@ -21,10 +22,13 @@ const sections = [
     <div class="hero" id="top">
       <div class="font-mono accent">&gt; whoami</div>
       <h1>
+        {p.displayName}
+        <span class="accent"> / </span>
         {p.name}
-        <span class="accent">_</span>
       </h1>
       <p>{p.bio}</p>
+      <p>📍 {p.location}</p>
+      <blockquote class="mt-5">“{p.quote}”</blockquote>
       <div class="flex gap-7 mt-6 font-mono text-sm">
         <a href={p.github}>
           <Github size={17} />
@@ -52,15 +56,22 @@ const sections = [
           <h2>
             fastfetch <small># 关于我</small>
           </h2>
+          <div class="accent mb-3">{p.user}</div>
           <dl class="font-mono">
-            {p.facts.map(([label, value]) => (
-              <>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </>
-            ))}
+            <dt>name</dt>
+            <dd>
+              {p.displayName}{" "}
+              <span class="text-sm text-[var(--sub)]">
+                # alias {p.aliases.join("、")}
+              </span>
+            </dd>
+            <dt>based</dt>
+            <dd>{p.location}</dd>
+            <dt>role</dt>
+            <dd>{p.role}</dd>
+            <dt>languages</dt>
+            <dd>{p.languages.join(" / ")}</dd>
           </dl>
-          <p>{p.about}</p>
         </section>
         <section id="skills">
           <h2>
@@ -98,7 +109,26 @@ const sections = [
           <h2>
             cat misc.md <small># 技术之外</small>
           </h2>
-          <p>{p.misc}</p>
+          <ul>
+            {p.misc.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+        <section id="contact">
+          <h2>
+            cat contact.yml <small># 联系我</small>
+          </h2>
+          <dl>
+            <dt>GitHub</dt>
+            <dd>
+              <a href={p.github}>{p.githubLabel}</a>
+            </dd>
+            <dt>Email</dt>
+            <dd>
+              <a href={"mailto:" + p.email}>{p.email}</a>
+            </dd>
+          </dl>
         </section>
       </div>
     </div>
@@ -121,7 +151,7 @@ const sections = [
     border-bottom: 1px solid var(--line);
   }
   .hero h1 {
-    font-size: clamp(56px, 8vw, 90px);
+    font-size: clamp(32px, 10vw, 90px);
     line-height: 1.15;
     letter-spacing: -0.065em;
     margin: 10px 0 16px;
@@ -190,7 +220,15 @@ const sections = [
   dt:after {
     content: ":";
   }
+  @media (max-height: 480px) and (min-width: 600px) {
+    .hero { padding: 8px 0; }
+    .hero h1 { font-size: 42px; margin: 4px 0; }
+    .hero blockquote, .hero .flex { margin-top: 10px; }
+  }
   @media (max-width: 760px) {
+    dd {
+      overflow-wrap: anywhere;
+    }
     .profile {
       padding: 0 6px;
     }
@@ -206,7 +244,7 @@ const sections = [
       padding: 14px 0;
       margin-bottom: 34px;
       font-size: 13px;
-      gap: 18px !important;
+      gap: 12px !important;
     }
     .outline-nav a {
       border: 0;
