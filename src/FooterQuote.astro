@@ -4,7 +4,7 @@
   import source from "./quotes.txt?raw";
 
   const quotes = [...new Set(source.split(/\r?\n/)
-    .map(line => line.trim())
+    .map(line => line.trim().replaceAll("\\n", "\n"))
     .filter(line => line && !line.startsWith("#")))];
   const quote = document.querySelector<HTMLParagraphElement>("#footer-quote")!;
 
@@ -29,6 +29,7 @@
   }
   #footer-quote {
     text-align: center;
+    white-space: pre-line;
     align-self: center;
     max-width: min(100%, 46rem);
     padding: 10px 12px;
