@@ -2,10 +2,14 @@
 import Sky from "./Sky.astro";
 import FooterQuote from "./FooterQuote.astro";
 import "./style.css";
+import maple from "@fontsource/maple-mono/files/maple-mono-latin-400-normal.woff2?url";
 import { Sun, Moon, ArrowUpRight, Github, BookOpen } from "lucide-astro";
 import { profile } from "./profile";
 const { title } = Astro.props;
 const segments = Astro.url.pathname.split("/").filter(Boolean);
+const fonts = segments[0] === "me"
+  ? [maple, "/fonts/yozuki-name.woff2", "/fonts/yozuki-quote.woff2"]
+  : [maple];
 const root = "~/" + profile.name.toLowerCase();
 const path = [root, ...segments.map(decodeURIComponent)].join("/");
 ---
@@ -15,6 +19,9 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {fonts.map(href => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />
+    ))}
     <title>{title} · {profile.name}</title>
     <script is:inline>
       try {
@@ -83,6 +90,22 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
       </div>
     </footer>
     <script>
+      // Warm only the other top-level page, after primary resources have loaded.
+      function warmNavigation() {
+        const connection = (navigator as Navigator & {
+          connection?: { saveData?: boolean; effectiveType?: string }
+        }).connection;
+        if (connection?.saveData || connection?.effectiveType?.includes("2g")) return;
+        const other = document.querySelector<HTMLAnchorElement>("header nav a:not([aria-current])");
+        if (!other) return;
+        const hint = document.createElement("link");
+        hint.rel = "prefetch";
+        hint.href = other.href;
+        document.head.append(hint);
+      }
+      if (document.readyState === "complete") warmNavigation();
+      else window.addEventListener("load", warmNavigation, { once: true });
+
       document.querySelector("#theme")!.addEventListener("click", () => {
         const light = document.documentElement.classList.toggle("light");
         localStorage.theme = light ? "light" : "dark";

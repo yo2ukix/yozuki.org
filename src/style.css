@@ -1,16 +1,22 @@
 @import "tailwindcss";
-@import "@fontsource/maple-mono/latin-400.css";
+
+@font-face {
+  font-family: "Maple Mono";
+  src: url("@fontsource/maple-mono/files/maple-mono-latin-400-normal.woff2") format("woff2");
+  font-display: fallback;
+  font-weight: 400;
+}
 
 @font-face {
   font-family: "Yozuki Quote";
   src: url("/fonts/yozuki-quote.woff2") format("woff2");
-  font-display: swap;
+  font-display: fallback;
   font-weight: 400;
 }
 @font-face {
   font-family: "Yozuki Name";
   src: url("/fonts/yozuki-name.woff2") format("woff2");
-  font-display: swap;
+  font-display: fallback;
   font-weight: 500;
 }
 @theme {
