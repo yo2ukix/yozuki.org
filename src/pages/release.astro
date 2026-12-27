@@ -1,0 +1,35 @@
+---
+import { Download } from "lucide-astro";
+import { z } from "astro/zod";
+import Layout from "../Layout.astro";
+import catalog from "../releases.json";
+
+const https = z.url({ protocol: /^https$/ });
+const releases = z.array(z.object({
+  id: z.string().regex(/^\d+$/),
+  name: z.string().trim().min(1),
+  github: https,
+  shanghai: https.optional(),
+})).parse(catalog);
+if (new Set(releases.map(r => r.id)).size !== releases.length)
+  throw new Error("资源序号重复");
+---
+
+<Layout title="Release">
+  <section>
+    <h2>ls -l release/</h2>
+    {releases.length === 0 ? <p>暂无可下载的资源。</p> : (
+      <ul>
+        {releases.map(r => (
+          <li class="py-3">
+            <a class="flex items-center gap-3" href={"/release/" + r.id}>
+              <span class="font-mono accent">#{r.id}</span>
+              <span class="break-all">{r.name}</span>
+              <Download class="ml-auto shrink-0" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Layout>

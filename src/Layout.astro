@@ -51,7 +51,7 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
         )}
       </div>
       <nav class="flex items-center gap-6 font-mono">
-        {["Me", "Blog"].map((label) => (
+        {["Me", "Blog", "Release"].map((label) => (
           <a
             href={"/" + label.toLowerCase() + "/"}
             aria-current={
@@ -90,7 +90,7 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
       </div>
     </footer>
     <script>
-      // Warm only the other top-level page, after primary resources have loaded.
+      // Warm one other top-level page, after primary resources have loaded.
       function warmNavigation() {
         const connection = (navigator as Navigator & {
           connection?: { saveData?: boolean; effectiveType?: string }
