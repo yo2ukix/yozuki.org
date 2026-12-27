@@ -65,7 +65,7 @@ const path = [root, ...segments.map(decodeURIComponent)].join("/");
     <main>
       <slot />
     </main>
-    <FooterQuote />
+    {segments[0] === "blog" && <FooterQuote />}
     <footer class="flex flex-wrap gap-4 justify-between items-center">
       <span>
         © {new Date().getFullYear()} {profile.name}
