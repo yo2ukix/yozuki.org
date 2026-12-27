@@ -2,6 +2,12 @@
 import Layout from "../Layout.astro";
 import { profile as p } from "../profile";
 import { ArrowDown } from "lucide-astro";
+
+const characters = Array.from(
+  new Intl.Segmenter("zh", { granularity: "grapheme" }).segment(p.quote.trim()),
+  part => part.segment,
+);
+const interval = Math.min(65, 2400 / Math.max(1, characters.length));
 const sections = [
   "about",
   ...(p.skills.length ? ["skills"] : []),
@@ -13,7 +19,7 @@ const sections = [
 
 <Layout title="Me">
   <div class="profile">
-    <div class="hero" id="top">
+    <div class="hero" id="top" data-duration={Math.max(1200, 750 + characters.length * interval)}>
       <script is:inline>
         const hero = document.currentScript.parentElement;
         try {
@@ -29,7 +35,7 @@ const sections = [
             for (const event of ["keydown", "pointerdown", "scroll", "pagehide"]) {
               window.addEventListener(event, finish, { signal: controller.signal, passive: true });
             }
-            setTimeout(finish, 1200);
+            setTimeout(finish, Number(hero.dataset.duration));
           }
         } catch {}
       </script>
@@ -38,7 +44,11 @@ const sections = [
         <span class="chinese-name">{p.displayName}</span>
         <span class="english-name"><span class="accent">/</span> {p.name}</span>
       </h1>
-      <blockquote class="mt-5">“{p.quote}”</blockquote>
+      {characters.length > 0 && (
+        <blockquote class="mt-5">{characters.map((char, index) => (
+          <span style={{ animationDelay: `${620 + index * interval}ms` }}>{char}</span>
+        ))}</blockquote>
+      )}
       <a class="down" href="#about" aria-label="向下阅读关于我">
         <ArrowDown size={22} />
       </a>
@@ -163,9 +173,16 @@ const sections = [
     .entering .english-name {
       animation: arrive 390ms ease-out 480ms backwards;
     }
-    .entering blockquote, .entering .down {
+    .entering blockquote span {
+      animation: reveal 1ms step-end backwards;
+    }
+    .entering .down {
       animation: arrive 420ms ease-out 620ms backwards;
     }
+  }
+  @keyframes reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes type-command {
     from { clip-path: inset(0 calc(100% - .5em) 0 0); }
