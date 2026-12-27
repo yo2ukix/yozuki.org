@@ -14,7 +14,26 @@ const sections = [
 <Layout title="Me">
   <div class="profile">
     <div class="hero" id="top">
-      <div class="font-mono accent">&gt; whoami</div>
+      <script is:inline>
+        const hero = document.currentScript.parentElement;
+        try {
+          if (!location.hash && !sessionStorage.getItem("yozuki:intro") &&
+              matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+            sessionStorage.setItem("yozuki:intro", "seen");
+            hero.classList.add("entering");
+            const controller = new AbortController();
+            const finish = () => {
+              hero.classList.remove("entering");
+              controller.abort();
+            };
+            for (const event of ["keydown", "pointerdown", "scroll", "pagehide"]) {
+              window.addEventListener(event, finish, { signal: controller.signal, passive: true });
+            }
+            setTimeout(finish, 1200);
+          }
+        } catch {}
+      </script>
+      <div class="prompt font-mono accent">&gt; <span>whoami</span></div>
       <h1>
         <span class="chinese-name">{p.displayName}</span>
         <span class="english-name"><span class="accent">/</span> {p.name}</span>
@@ -121,6 +140,47 @@ const sections = [
     position: relative;
     padding: 16px 0 min(16vh, var(--header-height));
     border-bottom: 1px solid var(--line);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .entering .prompt span {
+      display: inline-block;
+      position: relative;
+      animation: type-command 330ms steps(6) 80ms both;
+    }
+    .entering .prompt span::after {
+      content: "";
+      position: absolute;
+      left: 100%;
+      top: 16%;
+      height: 68%;
+      width: .46em;
+      background: currentColor;
+      animation: cursor 330ms steps(6) 80ms both, dismiss 120ms 500ms forwards;
+    }
+    .entering .chinese-name {
+      animation: arrive 450ms ease-out 360ms backwards;
+    }
+    .entering .english-name {
+      animation: arrive 390ms ease-out 480ms backwards;
+    }
+    .entering blockquote, .entering .down {
+      animation: arrive 420ms ease-out 620ms backwards;
+    }
+  }
+  @keyframes type-command {
+    from { clip-path: inset(0 calc(100% - .5em) 0 0); }
+    to { clip-path: inset(0 -.5em 0 0); }
+  }
+  @keyframes cursor {
+    from { left: 0; }
+    to { left: 100%; }
+  }
+  @keyframes dismiss {
+    to { opacity: 0; }
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
   }
   .chinese-name {
     font-family: "Yozuki Name", "Songti SC", SimSun, serif;
