@@ -15,7 +15,7 @@ personal website
 ]
 ```
 
-序号是唯一的数字字符串，保留前导零。发布后不要重新编号。资源会按清单顺序显示在 `/release/`，博客里写 `[下载示例工具](/release/001)` 即可。
+序号是唯一的数字字符串，保留前导零。发布后不要重新编号。站点不提供资源列表，博客里写 `[下载示例工具](/release/001)` 即可。
 
 Cloudflare Worker 根据 request.cf.country 返回临时重定向。CN 优先使用上海地址，省略 shanghai 时统一使用 GitHub。上海源需配置 Content-Disposition 为 attachment，以便浏览器直接下载。跳转后源站故障不会自动切换。
 
