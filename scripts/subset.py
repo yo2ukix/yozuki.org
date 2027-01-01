@@ -45,7 +45,7 @@ def build(source, text, family, style):
     print(dest.name, len(set(text)), "characters,", dest.stat().st_size, "bytes")
 
 
-build(sys.argv[1], profile["displayName"], "Yozuki Name", "Medium")
+build(sys.argv[1], profile["heroName"], "Yozuki Name", "Medium")
 build(sys.argv[2], profile["quote"].strip(), "Yozuki Quote", "Regular")
 lines = (root / "src/quotes.txt").read_text(encoding="utf-8").splitlines()
 footer = "".join(line.strip().replace("\\n", "") for line in lines if not line.strip().startswith("#"))

@@ -1,6 +1,7 @@
 export const profile = {
   name: "Yozuki",
   displayName: "夜月",
+  heroName: "往昔夜月",
   github: "https://github.com/yo2ukix",
   githubLabel: "yx@yo2ukix",
   email: "yx@yozuki.org",

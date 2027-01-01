@@ -8,7 +8,7 @@ import { profile } from "./profile";
 const { title } = Astro.props;
 const segments = Astro.url.pathname.split("/").filter(Boolean);
 const fonts = segments[0] === "me"
-  ? [maple, "/fonts/yozuki-name.woff2", "/fonts/yozuki-quote.woff2"]
+  ? [maple, "/fonts/yozuki-name.woff2?v=2", "/fonts/yozuki-quote.woff2"]
   : [maple];
 const root = "~/" + profile.name.toLowerCase();
 const path = [root, ...segments.map(decodeURIComponent)].join("/");
