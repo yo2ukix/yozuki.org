@@ -6,7 +6,7 @@ export function getStaticPaths() {
   return posts.map((p, i) => ({ params: { slug: p.slug }, props: { i } }));
 }
 const { i } = Astro.props;
-const { page, title, date, numbered, tags, attachments, words, updated } = posts[i];
+const { page, title, displayDate, tags, attachments, words, updated } = posts[i];
 const { Content } = page;
 const headings = page.getHeadings().filter((h) => h.depth === 2);
 ---
@@ -22,7 +22,7 @@ const headings = page.getHeadings().filter((h) => h.depth === 2);
     <a href="/blog/">← Blog</a>
     <h1>{title}</h1>
     <div>
-      <time datetime={numbered ? date.slice(0, 4) : date} title={numbered ? date.replace("-", " 年第 ") + " 篇" : undefined}>{date}</time>
+      <time>{displayDate}</time>
       {updated && " · 更新于 " + updated} · 约 {words} 字 · 阅读约{" "}
       {Math.max(1, Math.ceil(words / 350))} 分钟
     </div>
@@ -61,17 +61,6 @@ const headings = page.getHeadings().filter((h) => h.depth === 2);
         </button>
       </aside>
     ))}
-    <div class="flex justify-between gap-5 mt-10">
-      {[i + 1, i - 1].map((n) =>
-        posts[n] ? (
-          <a href={"/blog/" + posts[n].slug + "/"}>
-            {n > i ? "上一篇" : "下一篇"} · {posts[n].title}
-          </a>
-        ) : (
-          <span />
-        ),
-      )}
-    </div>
   </article>
   <dialog>
     <img alt="图片预览" />

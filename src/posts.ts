@@ -53,6 +53,7 @@ export const posts = Object.entries(files)
     const heading = page.getHeadings().find((h) => h.depth === 1)?.text;
     const title = meta.title ?? (heading || slug);
     const date = meta.date ?? postDate(page.file);
+    const numbered = date.split("-").length === 2;
     const names = new Set(meta.file ? [meta.file, ...meta.files] : meta.files);
     const tags = new Set(meta.tags);
     if (names.size) tags.add("资源");
@@ -68,7 +69,8 @@ export const posts = Object.entries(files)
         slug,
         title,
         date,
-        numbered: date.split("-").length === 2,
+        numbered,
+        displayDate: date.slice(0, numbered ? 4 : 7),
       },
     ];
   })

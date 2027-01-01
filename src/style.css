@@ -155,7 +155,8 @@ summary {
   margin-top: 12px;
 }
 .row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
   gap: 20px;
   padding: 20px 0;
   border-bottom: 1px solid var(--line);

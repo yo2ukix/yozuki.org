@@ -29,9 +29,7 @@ const tags = [...new Set(posts.flatMap((p) => p.tags))];
     <div id="rows">
       {posts.map((p) => (
         <div class="row" data-text={p.page.rawContent().toLowerCase()}>
-          <time datetime={p.numbered ? p.date.slice(0, 4) : p.date}
-            title={p.numbered ? p.date.replace("-", " 年第 ") + " 篇" : undefined}
-            class="font-mono text-sm">{p.date}</time>
+          <time datetime={p.displayDate} class="font-mono text-sm">{p.displayDate}</time>
           <div>
             <a class="text-lg" href={"/blog/" + p.slug + "/"}>
               {p.title}
