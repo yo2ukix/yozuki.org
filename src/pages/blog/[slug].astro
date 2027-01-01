@@ -68,6 +68,38 @@ const headings = page.getHeadings().filter((h) => h.depth === 2);
   <script>
     const progress = document.querySelector("progress")!;
     const article = document.querySelector("article")!;
+    const body = article.querySelector(".post-body")!;
+    for (const heading of body.querySelectorAll(":scope > h2")) {
+      const section = document.createElement("details");
+      section.open = true;
+      section.className = "post-section";
+      const summary = document.createElement("summary");
+      heading.before(section);
+      section.append(summary);
+      summary.append(heading);
+      while (section.nextSibling) {
+        const node = section.nextSibling;
+        if (node instanceof Element && node.matches("h1, h2")) break;
+        section.append(node);
+      }
+    }
+
+    function revealSection(hash: string) {
+      let id: string;
+      try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+      const target = document.getElementById(id);
+      if (!target) return;
+      const section = target.closest<HTMLDetailsElement>(".post-section");
+      if (section && !section.open) {
+        section.open = true;
+        target.scrollIntoView();
+      }
+    }
+    article.querySelectorAll<HTMLAnchorElement>('aside a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", () => revealSection(link.hash));
+    });
+    addEventListener("hashchange", () => revealSection(location.hash));
+
     function updateProgress() {
       const rect = article.getBoundingClientRect();
       progress.value =

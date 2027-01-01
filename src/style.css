@@ -260,3 +260,27 @@ header nav { flex-shrink: 0; }
   margin-top: 1.5em;
   font-weight: 600;
 }
+
+.post-section > summary {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  list-style: none;
+  margin: 28px 0 12px;
+}
+.post-section > summary::-webkit-details-marker {
+  display: none;
+}
+.post-section > summary h2 {
+  display: flex;
+  gap: 0.55em;
+  margin: 0;
+}
+.post-section > summary h2::before {
+  content: ">";
+  align-self: flex-start;
+  transition: transform 150ms ease;
+}
+.post-section[open] > summary h2::before {
+  transform: rotate(90deg);
+}
