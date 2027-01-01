@@ -6,7 +6,7 @@ import { z } from "astro/zod";
 const date = z.iso.date();
 const metadata = z.object({
   title: z.string().trim().min(1).optional(),
-  date: date.optional(),
+  date: z.union([date, z.string().regex(/^\d{4}-[1-9]\d*$/)]).optional(),
   updated: date.optional(),
   tags: z.array(z.string().trim().min(1)).default([]),
   file: z.string().optional(),
@@ -68,10 +68,15 @@ export const posts = Object.entries(files)
         slug,
         title,
         date,
+        numbered: date.split("-").length === 2,
       },
     ];
   })
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .sort((a, b) =>
+    b.date.slice(0, 4).localeCompare(a.date.slice(0, 4)) ||
+    Number(a.numbered) - Number(b.numbered) ||
+    b.date.localeCompare(a.date, "en", { numeric: true })
+  );
 
 if (new Set(posts.map((p) => p.slug)).size !== posts.length)
   throw new Error("同名文章冲突，请检查单文件与目录名");

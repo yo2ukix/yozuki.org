@@ -29,7 +29,9 @@ const tags = [...new Set(posts.flatMap((p) => p.tags))];
     <div id="rows">
       {posts.map((p) => (
         <div class="row" data-text={p.page.rawContent().toLowerCase()}>
-          <time class="font-mono text-sm">{p.date}</time>
+          <time datetime={p.numbered ? p.date.slice(0, 4) : p.date}
+            title={p.numbered ? p.date.replace("-", " 年第 ") + " 篇" : undefined}
+            class="font-mono text-sm">{p.date}</time>
           <div>
             <a class="text-lg" href={"/blog/" + p.slug + "/"}>
               {p.title}
@@ -94,7 +96,7 @@ const tags = [...new Set(posts.flatMap((p) => p.tags))];
           list.append(row);
           continue;
         }
-        const month = row.querySelector("time")!.textContent!.slice(0, 7);
+        const month = row.querySelector("time")!.dateTime.slice(0, 7);
         const year = month.slice(0, 4);
         if (!years.has(year)) {
           const section = document.createElement("details");
@@ -102,6 +104,10 @@ const tags = [...new Set(posts.flatMap((p) => p.tags))];
           section.append(document.createElement("summary"));
           years.set(year, section);
           list.append(section);
+        }
+        if (month === year) {
+          years.get(year)!.append(row);
+          continue;
         }
         if (!groups.has(month)) {
           const group = document.createElement("details");
