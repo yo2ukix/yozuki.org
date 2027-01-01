@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="202" viewBox="0 0 480 202" role="img" aria-label="①克制中间三张，②克制③，③克制④，④克制②，三张均克制⑤，⑤克制①">
+<defs>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#427873" d="M0 0L7 3.5 0 7 1.7 3.5Z"/></marker>
+<g id="card"><circle r="18" fill="#fffdf6" stroke="#345c58" stroke-width="1.8"/></g>
+</defs>
+<circle cx="240" cy="80" r="76" fill="#edf5f1" stroke="#91afa5"/>
+<g stroke="#427873" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M75 80H156"/><path d="M324 80H405"/>
+<path d="M252 51L270 82"/><path d="M258 105H222"/><path d="M210 84L228 53"/>
+<path d="M430 105V151Q430 184 397 184H83Q50 184 50 151V106"/>
+</g>
+<g transform="translate(50 80) scale(1.15)"><use href="#card"/></g>
+<use href="#card" x="240" y="31"/><use href="#card" x="283" y="105"/><use href="#card" x="197" y="105"/>
+<g transform="translate(430 80) scale(1.15)"><use href="#card"/></g>
+<g text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#213f3c">
+<text x="50" y="88">1</text><text x="240" y="39">2</text><text x="283" y="113">3</text><text x="197" y="113">4</text><text x="430" y="88">5</text>
+</g></svg>
