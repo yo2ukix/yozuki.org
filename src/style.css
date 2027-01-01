@@ -239,3 +239,23 @@ header nav { flex-shrink: 0; }
     zoom: 0.8;
   }
 }
+
+.post-body table {
+  display: block;
+  overflow-x: auto;
+  margin: 18px 0;
+  font-size: 0.93em;
+  line-height: 1.6;
+}
+.post-body :is(th, td) {
+  padding: 0.5em 0.8em;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.post-body th {
+  background: var(--card);
+}
+.post-body h3 {
+  margin-top: 1.5em;
+  font-weight: 600;
+}

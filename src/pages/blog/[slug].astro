@@ -1,7 +1,6 @@
 ---
 import Layout from "../../Layout.astro";
 import { posts } from "../../posts";
-import { profile } from "../../profile";
 import { Download } from "lucide-astro";
 export function getStaticPaths() {
   return posts.map((p, i) => ({ params: { slug: p.slug }, props: { i } }));
@@ -62,9 +61,6 @@ const headings = page.getHeadings().filter((h) => h.depth === 2);
         </button>
       </aside>
     ))}
-    <small>
-      © {date.slice(0, 4)} {profile.name} · 转载请注明作者和原文链接。
-    </small>
     <div class="flex justify-between gap-5 mt-10">
       {[i + 1, i - 1].map((n) =>
         posts[n] ? (
